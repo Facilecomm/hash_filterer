@@ -81,7 +81,7 @@ class HashFilterer
 
     def extract_array_values(val, current_keys)
       return [nil] if val.length == 0
-      val.map { |v| extract_values v, current_keys.dup }.sum
+      val.map { |v| extract_values v, current_keys.dup }.sum([])
     end
 
     def check_operator!
