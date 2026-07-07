@@ -47,6 +47,20 @@ class HashFiltererTest < Test::Unit::TestCase
     assert_accepted 'tata' => {} # as nil_ok
   end
 
+  test 'applies nil_ok when the hash itself is nil' do
+    assert_accepted nil
+  end
+
+  test 'not ok when the hash itself is nil and nil not ok' do
+    @config = [rule_hash(nil_ok: false)]
+    assert_not_accepted nil
+  end
+
+  test 'applies nil_ok when a nested hash is nil' do
+    @config = [rule_hash('==', %w(tata toto))]
+    assert_accepted 'tata' => nil
+  end
+
   test 'ok when no rule' do
     assert_equal true, HashFilterer.new(nil).accept?({})
   end

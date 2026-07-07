@@ -70,6 +70,8 @@ class HashFilterer
     end
 
     def extract_values(hash, current_keys)
+      return [nil] if hash.nil?
+
       key = current_keys.shift
       return [nil] unless hash.key? key
 
